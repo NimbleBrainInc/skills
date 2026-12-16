@@ -78,8 +78,8 @@ and its `options` (which say what this machine has, such as Claude Code signed i
 - **Their Claude or ChatGPT subscription** (macOS, with Claude Code or Codex signed in):
   `npx nimblebrain use claude --json` (or `codex`). Say first that turns are billed to their
   subscription and count against its limits, that it starts a small worker that also
-  starts at login, and that Claude turns run on Sonnet unless they choose another model
-  (`--model opus`). The answer's `billed_to` says what it bills.
+  starts at login, and how Claude's model is chosen, which depends on the CLI version
+  (`references/cli.md`). The answer's `billed_to` says what it bills.
 - **An API key:** ask the person to run this in their own terminal, then tell you when it
   is done:
 
@@ -166,7 +166,7 @@ To try a server the person is building in their local NimbleBrain, run it on
 | Start it again | `npx nimblebrain up --json` |
 | Move to the newest release | `npx nimblebrain update --json` |
 | Change what runs NimbleBrain's agents | `npx nimblebrain use <claude\|codex\|api\|local> --json`, on the person's say-so (`SKILL.md` rules) |
-| Run subscription turns on another model | `npx nimblebrain use claude --model <sonnet\|opus\|haiku> --json` |
+| Run subscription turns on another model | from CLI 0.10.0, pick it in the chat; before that, `npx nimblebrain use claude --model <sonnet\|opus\|haiku> --json` (`references/cli.md`) |
 | Why was a turn slow, or why did it fail? | the `timeline` lines in `agent-worker.log` in the install's folder (`references/troubleshooting.md`) |
 | Change the model key | the person runs `npx nimblebrain key` |
 | Run on a local model instead | `npx nimblebrain local-model --yes --json`, after the person agrees to the download and, if Ollama is not running, to the CLI starting it |
