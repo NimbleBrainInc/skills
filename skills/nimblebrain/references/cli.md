@@ -25,6 +25,7 @@ how to read a failure, and the judgment around the commands.
 | Finishing an install whose first start failed (`status.phase`, `INSTALL_INCOMPLETE`) | 0.8.0 |
 | `use`, `init --use`, `model_source`, running on a Claude or ChatGPT subscription | 0.9.0 |
 | `--model`, a second install's free port and its own agent server name (`port_moved`, `agent.server`) | 0.9.0 |
+| Claude's model picked in the chat, not with `use claude --model`; `agent_model_unavailable` for a model Claude Code cannot run | 0.10.0 |
 | The numbered coding-agent question, a `timeline` line per turn in `agent-worker.log` | 0.9.0 |
 
 Running on a subscription also needs a runtime that passes the agent worker's settings:
@@ -86,8 +87,11 @@ The rules on the model key, telemetry and `uninstall` are in `SKILL.md`. Beyond 
   starts at login and after a crash; `down`, `use api|local` and `uninstall` remove it.
   Say so before running it. The CLI checks the agent's own CLI is signed in to a
   subscription, not an API key, and refuses otherwise with the command that fixes it.
-  Claude turns run on Sonnet by default; `--model` picks another (`opus`, `haiku`, or a
-  full model id). A run with a spend budget still runs on NimbleBrain's own engine, so it
+  From CLI 0.10.0, with a runtime newer than `v0.96.0`, each Claude Code conversation picks
+  its model in the chat, starting from the install's default model (set in Settings), and
+  `use claude --model` is a `USAGE` error. Before that, Claude turns run on Sonnet by
+  default and `--model` picks another (`opus`, `haiku`, or a full model id). `use codex
+  --model` names the model Codex runs on. A run with a spend budget still runs on NimbleBrain's own engine, so it
   needs a key or a local model.
 - **A second install** needs its own `--home`, passed to every command for it. It picks a
   free port when 27246 is taken (`port_moved`) and registers with the coding agent under
