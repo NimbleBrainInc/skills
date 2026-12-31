@@ -62,6 +62,8 @@ export function markdownToHtml(md: string): string {
 ```
 The CSP is **not** the backstop — sanitization is. The danger is only the `html=`/`dangerouslySetInnerHTML` path; plain `<Text>{value}</Text>` is safe because React escapes it.
 
+Give external links `target="_blank"` and `rel="noopener noreferrer"` in a DOMPurify `afterSanitizeAttributes` hook, and leave `#` links alone. A host may stop the app's frame from navigating to another site, so an untargeted link does nothing.
+
 ## L. A `var()` fallback is a safety net, not a theme
 A CSS `var()` fallback is a **static literal** — it fires exactly when the var is unset, which is the moment there is no theme signal to branch on. So an unbacked theme-sensitive var resolves to the *same* value in both modes, and a light value under a dark theme is how you get white-on-white: correct in light, passing `tsc` and `build`, broken only once someone toggles.
 
